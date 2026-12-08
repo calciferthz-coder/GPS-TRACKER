@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14181f">
+  <title>Flota en vivo | GPS Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='vendor/leaflet/leaflet.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/appbar.css') }}?v=1">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/map.css') }}?v=9">
+</head>
+<body data-sheet="open">
+  {% set active = 'map' %}{% include '_appbar.html' %}
+
+
+  <aside id="panel" aria-label="Flota">
+    <button id="sheet-toggle" class="sheet-handle" type="button" aria-label="Mostrar u ocultar la lista" aria-expanded="true"></button>
+
+    <header class="panel-header">
+      <h1>Flota en vivo</h1>
+      <span id="conn" class="badge badge-wait" role="status" aria-live="polite">Conectando…</span>
+    </header>
+
+    <div class="stats" id="summary" aria-live="polite">
+      <div class="stat"><strong id="n-online">–</strong><span>En línea</span></div>
+      <div class="stat"><strong id="n-offline">–</strong><span>Sin señal</span></div>
+      <div class="stat"><strong id="n-total">–</strong><span>Total</span></div>
+    </div>
+
+    <div class="finder">
+      <input id="search" type="search" placeholder="Buscar por nombre o placa" aria-label="Buscar vehículo" autocomplete="off">
+      <div class="tabs" role="group" aria-label="Filtrar por estado">
+        <button type="button" class="tab" data-filter="all" aria-pressed="true">Todos</button>
+        <button type="button" class="tab" data-filter="online" aria-pressed="false">En línea</button>
+        <button type="button" class="tab" data-filter="offline" aria-pressed="false">Sin señal</button>
+      </div>
+    </div>
+
+    <ul id="vehicle-list" class="vehicle-list"></ul>
+
+    <p id="no-results" class="empty" hidden>
+      <strong>Ningún vehículo coincide</strong>
+      <span>Prueba con otra búsqueda o cambia el filtro.</span>
+    </p>
+
+    <p id="empty" class="empty" hidden>
+      <strong>Aún no hay vehículos registrados</strong>
+      <span>Registra un vehículo para ver su posición en el mapa.</span>
+      <code>python -m tools.crear_vehiculo</code>
+    </p>
+
+  </aside>
+
+  <div class="stage">
+    <main id="map" aria-label="Mapa de seguimiento de la flota"></main>
+
+    <div class="map-tools" role="group" aria-label="Capas del mapa">
+      <label class="chip"><input type="checkbox" id="follow"><span>Seguir</span></label>
+      <label class="chip"><input type="checkbox" id="trails"><span>Recorrido</span></label>
+      <label class="chip"><input type="checkbox" id="geofences"><span>Geocercas</span></label>
+      <button type="button" id="geo-panel-toggle" class="chip-btn" aria-expanded="false" aria-controls="geo-panel" aria-label="Elegir qué geocercas mostrar" title="Elegir qué geocercas mostrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    </div>
+    <section id="geo-panel" class="geo-panel" hidden aria-label="Geocercas en el mapa">
+      <div class="gp-head">
+        <strong>Geocercas en el mapa</strong>
+        <span class="gp-actions"><button type="button" id="gp-show-all">Mostrar todo</button><button type="button" id="gp-hide-all">Ocultar todo</button></span>
+      </div>
+      <div id="gp-body"></div>
+    </section>
+    <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  </div>
+
+  <dialog id="rename-dialog" aria-labelledby="rename-title">
+    <form id="rename-form">
+      <h2 id="rename-title">Renombrar vehículo</h2>
+      <label class="field">Nombre
+        <input id="rename-name" type="text" maxlength="80" required autocomplete="off">
+      </label>
+      <label class="field">Clave de administrador
+        <input id="rename-key" type="password" autocomplete="off">
+      </label>
+      <p id="rename-error" class="form-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" id="rename-cancel" class="btn">Cancelar</button>
+        <button type="submit" id="rename-save" class="btn btn-primary">Guardar nombre</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script id="client-config" type="application/json">
+    {{ client_config | tojson }}
+  </script>
+  <script src="{{ url_for('static', path='vendor/leaflet/leaflet.js') }}"></script>
+  <script src="{{ url_for('static', path='js/geo-visibility.js') }}?v=1"></script>
+  <script src="{{ url_for('static', path='js/map.js') }}?v=9"></script>
+</body>
+</html>

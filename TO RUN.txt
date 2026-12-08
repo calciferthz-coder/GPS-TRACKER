@@ -1,0 +1,18 @@
+   PRIMERO:
+   python -m venv .venv
+   .venv\Scripts\activate
+   pip install -r requirements.txt
+   copy .env.example .env
+
+AGREGAR AUTOS
+
+   python -m tools.crear_vehiculo auto01 "Mi auto" --api-key cambia-esta-clave
+
+LA CLAVE SE COLOCA EN EL FIRMAWARE DE GSP
+
+ARRANQUE DE SERVIDO_
+
+   uvicorn app.main:app --host 0.0.0.0 --port 8000 --env-file .env
+
+ARRANKE DE API EN GROK 
+  ngrok http 8000

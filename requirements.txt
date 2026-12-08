@@ -1,0 +1,8 @@
+# Dependencias para EJECUTAR el servidor.
+# Se evita `uvicorn[standard]` a propósito: arrastra pyyaml/uvloop/etc., que en Windows con
+# versiones nuevas de Python pueden exigir compilar con Visual C++. Aquí solo va lo necesario.
+fastapi>=0.115
+uvicorn>=0.30
+websockets>=13.0        # WebSocket del mapa en tiempo real
+python-dotenv>=0.13     # lectura del archivo .env (uvicorn --env-file y las herramientas)
+jinja2>=3.1             # plantilla HTML del mapa

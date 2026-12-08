@@ -1,0 +1,192 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Historial de recorridos | GPS Tracker</title>
+
+  <link rel="stylesheet"
+        href="{{ url_for('static', path='vendor/leaflet/leaflet.css') }}">
+  <link rel="stylesheet"
+        href="{{ url_for('static', path='css/history.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/appbar.css') }}?v=1">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/theme.css') }}?v=2">
+</head>
+<body>
+  {% set active = 'history' %}{% include '_appbar.html' %}
+
+
+  <main class="layout">
+    <aside class="sidebar">
+
+      <section class="section">
+        <h2>Consultar recorridos</h2>
+        <p class="description">
+          Selecciona los vehículos y el período que deseas consultar.
+        </p>
+
+        <label for="vehicle-select">Vehículos</label>
+        <select id="vehicle-select" multiple size="6">
+          <option disabled>Cargando vehículos...</option>
+        </select>
+
+        <small>Usa Ctrl para seleccionar varios vehículos.</small>
+
+        <div class="calendar-actions">
+          <button type="button" id="calendar-open" class="btn-calendar">
+            <span>▦</span> Ver días con actividad
+          </button>
+        </div>
+
+        <div id="activity-calendar" class="activity-calendar" hidden>
+          <div class="calendar-header">
+            <div>
+              <strong>Actividad GPS</strong>
+              <small id="calendar-vehicle-name">Vehículo seleccionado</small>
+            </div>
+
+            <button type="button" id="calendar-close"
+                    class="calendar-close" aria-label="Cerrar calendario">
+              ×
+            </button>
+          </div>
+
+          <div class="calendar-navigation">
+            <button type="button" id="calendar-prev"
+                    aria-label="Mes anterior">‹</button>
+
+            <strong id="calendar-month">Noviembre 2026</strong>
+
+            <button type="button" id="calendar-next"
+                    aria-label="Mes siguiente">›</button>
+          </div>
+
+          <div class="calendar-weekdays">
+            <span>L</span><span>M</span><span>X</span>
+            <span>J</span><span>V</span><span>S</span><span>D</span>
+          </div>
+
+          <div id="calendar-days" class="calendar-days"></div>
+
+          <div class="calendar-legend">
+            <span class="activity-indicator"></span>
+            Días con posiciones GPS
+          </div>
+
+          <p id="calendar-status" class="calendar-status"
+            role="status">
+            Selecciona un día marcado.
+          </p>
+        </div>        
+
+
+        <div class="field">
+          <label for="date-from">Fecha</label>
+          <input type="date" id="date-from">
+        </div>
+
+        <div class="field-grid">
+          <div>
+            <label for="time-from">Hora inicial</label>
+            <input type="time" id="time-from" value="00:00">
+          </div>
+
+          <div>
+            <label for="time-until">Hora final</label>
+            <input type="time" id="time-until" value="23:59">
+          </div>
+        </div>
+
+        <button id="search-btn" class="btn-primary">
+          Consultar recorridos
+        </button>
+
+        <button id="clear-btn" class="btn-secondary">
+          Limpiar mapa
+        </button>
+
+        <p id="status" class="status" role="status">
+          Selecciona uno o más vehículos.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2>Resultados</h2>
+
+        <div class="stats">
+          <div class="stat">
+            <strong id="stat-vehicles">0</strong>
+            <span>Vehículos</span>
+          </div>
+
+          <div class="stat">
+            <strong id="stat-points">0</strong>
+            <span>Posiciones</span>
+          </div>
+
+          <div class="stat">
+            <strong id="stat-distance">0 km</strong>
+            <span>Distancia estimada</span>
+          </div>
+        </div>
+
+        <div id="vehicle-results" class="vehicle-results">
+          Sin resultados.
+        </div>
+      </section>
+
+      <section class="section playback-section">
+        <h2>Reproducir recorrido</h2>
+
+        <label for="play-vehicle">Vehículo</label>
+        <select id="play-vehicle" disabled>
+          <option value="">Sin recorridos disponibles</option>
+        </select>
+
+        <div class="playback-buttons">
+          <button id="step-back" disabled title="Retroceder">
+            ◀
+          </button>
+          <button id="play-btn" class="btn-primary" disabled>
+            Reproducir
+          </button>
+          <button id="step-forward" disabled title="Avanzar">
+            ▶
+          </button>
+        </div>
+
+        <label for="play-speed">Velocidad de reproducción</label>
+        <select id="play-speed">
+          <option value="1000">1x</option>
+          <option value="500">2x</option>
+          <option value="200">5x</option>
+          <option value="100">10x</option>
+        </select>
+
+        <input type="range" id="play-range"
+               min="0" max="0" value="0" disabled>
+
+        <div class="play-info">
+          <span id="play-counter">0 / 0</span>
+          <span id="play-time">--:--:--</span>
+        </div>
+      </section>
+
+    </aside>
+
+    <section class="map-container">
+      <div id="map"></div>
+
+      <div class="map-legend">
+        <span><i class="dot start"></i> Inicio</span>
+        <span><i class="dot end"></i> Final</span>
+        <span><i class="dot current"></i> Posición reproducida</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', path='vendor/leaflet/leaflet.js') }}"></script>
+  <script src="{{ url_for('static', path='js/history.js') }}?v=3"></script>
+</body>
+</html>

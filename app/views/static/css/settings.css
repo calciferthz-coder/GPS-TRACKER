@@ -1,0 +1,32 @@
+* { box-sizing: border-box; }
+:root { color-scheme: light dark; --bg:#f4f6f9; --surface:#fff; --text:#20242b; --muted:#687282; --border:#dfe4ea; --accent:#1769d2; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#14171c; --surface:#1d2229; --text:#e8eaed; --muted:#a2acb9; --border:#343b45; --accent:#78adff; }
+}
+body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui,sans-serif; }
+.topbar { display:flex; align-items:center; gap:22px; padding:14px max(20px,calc((100% - 1000px)/2)); background:var(--surface); border-bottom:1px solid var(--border); }
+.topbar h1 { font-size:20px; margin:0; }
+.back { color:var(--accent); text-decoration:none; font-weight:600; }
+.muted { color:var(--muted); font-size:13px; }
+.container { width:min(1000px,calc(100% - 32px)); margin:26px auto; display:grid; gap:18px; }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:22px; }
+h2 { margin:0 0 8px; font-size:18px; }
+p { margin:8px 0 14px; }
+.inline,.actions,.section-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.section-head { justify-content:space-between; }
+input { width:100%; padding:10px 11px; border:1px solid var(--border); border-radius:7px; background:var(--bg); color:var(--text); font:inherit; }
+.inline input { max-width:420px; }
+label { display:grid; gap:6px; font-size:14px; font-weight:600; }
+label.check { display:flex; align-items:center; margin:18px 0; }
+label.check input { width:auto; }
+.grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+button { border:0; border-radius:7px; padding:10px 15px; background:var(--accent); color:white; cursor:pointer; font:600 14px system-ui,sans-serif; }
+button:disabled { opacity:.55; cursor:not-allowed; }
+button.secondary { background:#687282; }
+button.danger { background:#b42318; }
+.status { min-height:22px; font-weight:600; }
+.table-wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th,td { text-align:left; padding:10px; border-bottom:1px solid var(--border); white-space:nowrap; }
+th { color:var(--muted); }
+@media(max-width:650px) { .topbar { flex-wrap:wrap; gap:8px 16px; } .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .card { padding:16px; } }

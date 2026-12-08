@@ -1,0 +1,40 @@
+/* GPS Tracker · barra de navegación única (misma posición en TODAS las páginas) */
+:root { --bar-h: 56px; }
+
+.app-bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: var(--bar-h);
+  padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+  background: #14181f;
+  color: #fff;
+  font: 14px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.app-brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; color: #fff; font-weight: 700; font-size: 16px; letter-spacing: -.2px; text-decoration: none; }
+.app-brand svg { width: 32px; height: 32px; padding: 5px; border-radius: 9px; background: #f7b500; color: #14181f; }
+
+.app-nav { display: flex; align-items: stretch; align-self: stretch; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.app-nav::-webkit-scrollbar { display: none; }
+.app-nav a { position: relative; display: flex; align-items: center; gap: 8px; padding: 0 14px; color: #c4cbd8; font-weight: 600; white-space: nowrap; text-decoration: none; }
+.app-nav a:hover { background: rgba(255, 255, 255, .07); color: #fff; }
+.app-nav a[aria-current="page"] { color: #fff; box-shadow: inset 0 -3px 0 #f7b500; }
+.app-nav svg { width: 19px; height: 19px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.app-bar :focus-visible { outline: 2px solid #f7b500; outline-offset: -3px; }
+
+.app-badge { min-width: 18px; padding: 0 5px; border-radius: 999px; background: #e5483b; color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
+.app-badge[hidden] { display: none; }
+
+@media (max-width: 760px) {
+  .app-bar { gap: 6px; padding: 0 6px; }
+  .app-brand span { display: none; }
+  .app-brand { padding-left: 4px; }
+  .app-nav { flex: 1; justify-content: space-between; overflow: visible; }
+  .app-nav a { flex: 1; justify-content: center; padding: 0 4px; }
+  .app-nav .lbl { display: none; }
+  .app-badge { position: absolute; top: 7px; left: calc(50% + 4px); }
+}

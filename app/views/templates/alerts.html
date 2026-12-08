@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14181f">
+  <title>Alertas | GPS Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='css/appbar.css') }}?v=1">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/alerts.css') }}?v=2">
+</head>
+<body>
+  {% set active = 'alerts' %}{% include '_appbar.html' %}
+
+  <main class="alerts-page">
+    <header class="page-head">
+      <div>
+        <h1 id="page-title">Alertas</h1>
+        <p>Avisos de las reglas de tus geocercas: salidas de zona, entradas y permanencias largas.</p>
+      </div>
+      <div class="head-actions">
+        <div class="tabs" role="group" aria-label="Filtrar alertas">
+          <button type="button" class="tab" data-status="pending" aria-pressed="true">Pendientes</button>
+          <button type="button" class="tab" data-status="all" aria-pressed="false">Historial</button>
+        </div>
+        <button type="button" id="ack-all" class="btn" hidden>Marcar todas como vistas</button>
+      </div>
+    </header>
+
+    <div class="filters">
+      <label class="filter"><span>Vehículo</span>
+        <select id="filter-vehicle"><option value="">Todos los vehículos</option></select></label>
+      <label class="filter"><span>Tipo de alerta</span>
+        <select id="filter-kind">
+          <option value="">Todos los tipos</option>
+          <option value="exit">Salidas de zona</option>
+          <option value="enter">Entradas a zona</option>
+          <option value="dwell">Permanencias largas</option>
+        </select></label>
+    </div>
+
+    <section id="alert-list" class="alert-list" aria-live="polite"></section>
+
+    <p id="alert-empty" class="empty" hidden>
+      <strong id="empty-title">No hay alertas pendientes</strong>
+      <span>Define reglas en <a href="/geocercas">Geocercas</a>: avisar al salir de la ciudad, al entrar a una zona o si un vehículo permanece demasiado tiempo en un lugar.</span>
+    </p>
+    <p id="retention-note" class="note"></p>
+  </main>
+
+  <script src="{{ url_for('static', path='js/alerts.js') }}?v=2"></script>
+</body>
+</html>

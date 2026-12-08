@@ -1,0 +1,38 @@
+/* GPS Tracker · tema compartido de Historial, Geocercas y Configuración.
+   Se carga DESPUÉS del CSS propio de cada página. La barra de navegación está en appbar.css. */
+:root{--ink:#14181f;--taxi:#f7b500;--on-taxi:#14181f;--primary:#f7b500;--primary-dark:#dfa300;--primary-soft:#fff6d9;--accent-text:#7a5600}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-top:var(--bar-h,56px)}
+:focus-visible{outline:2px solid var(--taxi);outline-offset:2px}
+
+/* Altura de cada página = pantalla menos la barra de navegación */
+@media(min-width:851px){.layout{height:calc(100dvh - var(--bar-h,56px))}}
+.geo-layout{height:calc(100dvh - var(--bar-h,56px))}
+@media(max-width:760px){.geo-layout{height:auto;min-height:calc(100dvh - var(--bar-h,56px))}}
+
+/* Encabezado de página (Configuración) */
+.page-head{width:min(1000px,calc(100% - 32px));margin:24px auto 0}
+.page-head h1{margin:0 0 4px;font-size:24px;letter-spacing:-.3px}
+.page-head p{margin:0;color:#5d6675}
+.page-head + .container{margin-top:18px}
+
+/* Botón principal: amarillo taxi con texto oscuro */
+.btn-primary,.btn-primary:hover:not(:disabled){color:var(--on-taxi)}
+.btn-primary{background:var(--primary);font-weight:700}
+.btn-primary:hover:not(:disabled){background:var(--primary-dark)}
+.btn-calendar{background:var(--primary-soft);color:var(--accent-text);border-color:#f2d98a}
+.calendar-day.selected{background:var(--taxi);border-color:var(--taxi);color:var(--on-taxi)}
+.dot.current{background:var(--taxi);box-shadow:0 0 0 2px var(--ink)}
+#play-range{accent-color:var(--taxi)}
+.result-item:hover{border-left-color:var(--taxi)}
+.result-item:focus-visible,.calendar-day:focus-visible{outline-color:var(--taxi)}
+.geo-scope{background:var(--primary-soft);color:var(--accent-text)}
+.text-button{color:var(--accent-text)}
+.geo-rules{display:block;margin-top:5px;color:var(--accent-text);font-size:12px;font-weight:600}
+.alert-rules{margin-top:14px}
+
+/* Configuración (mantiene su modo oscuro propio) */
+.page-settings{--accent:var(--taxi)}
+.page-settings button{background:var(--taxi);color:var(--on-taxi)}
+.page-settings button.secondary{background:#687282;color:#fff}
+.page-settings button.danger{background:#b42318;color:#fff}
+.page-settings .card{border-radius:14px}

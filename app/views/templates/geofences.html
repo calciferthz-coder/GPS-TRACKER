@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14181f">
+  <title>GPS Tracker | Geocercas</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='vendor/leaflet/leaflet.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/geofences.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/geo-groups.css') }}?v=2">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/appbar.css') }}?v=1">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/theme.css') }}?v=2">
+</head>
+<body>
+  {% set active = 'geo' %}{% include '_appbar.html' %}
+
+  <div class="geo-layout">
+    <aside class="geo-sidebar">
+
+      <div class="geo-page-title">
+        <div><p class="eyebrow">CONFIGURACIÓN DEL MAPA</p><h1>Geocercas</h1>
+          <p>Administra las zonas y los vehículos a los que se aplican.</p></div>
+      </div>
+
+      <div class="geo-toolbar">
+        <div class="geo-toolbar-row"><button id="btn-new-geofence" class="btn-primary" type="button">＋ Nueva geocerca</button><button id="btn-groups" class="btn-groups" type="button" title="Crear y editar grupos de geocercas">Grupos</button></div>
+        <label class="geo-search"><span aria-hidden="true">⌕</span><input id="geo-search-list" type="search" placeholder="Buscar zona..."></label>
+        <label class="geo-check-filter"><input type="checkbox" id="geo-show-inactive"><span>Mostrar zonas inactivas</span></label>
+      </div>
+
+      <div class="geo-list-heading"><strong>ZONAS REGISTRADAS</strong><span id="geofence-count">Cargando...</span></div>
+      <div id="geofence-list" class="geo-list" aria-live="polite"><p class="geo-empty">Cargando geocercas...</p></div>
+    </aside>
+
+    <main class="geo-main">
+      <div class="geo-map-topbar"><div><strong>Mapa de zonas</strong><span>Selecciona una zona para ubicarla o haz clic en el mapa al crear una nueva.</span></div><span class="map-hint">⌖ Vista geográfica</span></div>
+      <div id="geofence-map" aria-label="Mapa de administración de geocercas"></div>
+
+      <section id="geofence-editor" class="geo-editor" hidden aria-labelledby="editor-title">
+        <div class="editor-head"><div><p class="eyebrow">DISEÑADOR DE ZONA</p><h2 id="editor-title">Nueva geocerca</h2></div><button type="button" id="editor-close" class="icon-close" aria-label="Cerrar">×</button></div>
+        <p class="editor-description">Haz clic en el mapa para colocar el centro o arrastra el marcador. Ajusta el radio según el área que quieras controlar.</p>
+        <form id="geofence-form">
+          <input type="hidden" id="geo-id">
+          <label class="field"><span>Nombre de la zona</span><input type="text" id="geo-name" maxlength="100" placeholder="Ej. Zona urbana de Tacna" required></label>
+          <label class="field"><span class="group-hint">Grupo <button type="button" id="geo-group-manage" class="text-button">Gestionar grupos</button></span><select id="geo-group"><option value="">Sin grupo</option></select></label>
+          <div class="field-grid">
+            <label class="field"><span>Radio (metros)</span><input type="number" id="geo-radius" min="10" max="50000" step="5" value="150" required></label>
+            <label class="field"><span>Color de zona</span><input type="color" id="geo-color" value="#16a34a"></label>
+          </div>
+          <input type="range" id="geo-radius-slider" min="20" max="3000" step="10" value="150" aria-label="Ajustar radio">
+          <div class="coords-line"><span>Centro: <strong id="geo-coords-label">—</strong></span><button type="button" id="geo-use-center" class="text-button">Usar centro del mapa</button></div>
+          <fieldset class="scope-field"><legend>¿A quién se aplica?</legend>
+            <label class="scope-option"><input type="radio" name="geo-scope" value="all" checked><span><strong>Toda la flota</strong><small>Incluye los vehículos actuales y futuros.</small></span></label>
+            <label class="scope-option"><input type="radio" name="geo-scope" value="specific"><span><strong>Vehículos específicos</strong><small>Elige uno o varios taxis.</small></span></label>
+          </fieldset>
+          <div id="geo-vehicles-picker" class="vehicle-picker" hidden>
+            <div class="picker-tools"><input type="search" id="geo-vehicle-search" placeholder="Buscar taxi o placa"><button type="button" id="geo-select-all" class="text-button">Todos</button><button type="button" id="geo-select-none" class="text-button">Ninguno</button></div>
+            <div id="geo-vehicle-checklist" class="vehicle-checklist"></div>
+            <small id="geo-selected-count" class="picker-count">0 taxis seleccionados</small>
+          </div>
+          <fieldset class="scope-field alert-rules"><legend>Alertas de esta zona</legend>
+            <label class="scope-option"><input type="checkbox" id="geo-alert-exit"><span><strong>Avisar al salir</strong><small>Ideal para el límite de la ciudad o la zona de operación.</small></span></label>
+            <label class="scope-option"><input type="checkbox" id="geo-alert-enter"><span><strong>Avisar al entrar</strong><small>Para zonas restringidas o donde no debería ir.</small></span></label>
+            <label class="scope-option"><input type="checkbox" id="geo-alert-dwell"><span><strong>Avisar si permanece demasiado tiempo</strong><small>Comisarías, bares u otros lugares donde no debería detenerse mucho.</small></span></label>
+            <label class="field dwell-field" id="geo-dwell-field" hidden><span>Tiempo máximo dentro de la zona (minutos)</span><input type="number" id="geo-dwell-min" min="1" max="1440" step="1" value="20"></label>
+          </fieldset>
+          <div class="editor-actions"><button type="button" id="editor-cancel" class="btn-secondary">Cancelar</button><button type="submit" id="editor-save" class="btn-primary">Guardar geocerca</button></div>
+        </form>
+      </section>
+    </main>
+  </div>
+  <script id="client-config" type="application/json">{{ client_config | tojson }}</script>
+  <script src="{{ url_for('static', path='vendor/leaflet/leaflet.js') }}"></script>
+  <dialog id="groups-dialog" class="groups-dialog" aria-labelledby="groups-title">
+    <div class="gd-head"><h2 id="groups-title">Grupos de geocercas</h2><button type="button" id="groups-close" class="icon-close" aria-label="Cerrar">×</button></div>
+    <p class="gd-help">Agrupa zonas parecidas (comisarías, garajes, zonas prohibidas…) para organizarlas y mostrarlas u ocultarlas juntas en el mapa.</p>
+    <div id="groups-presets" class="gd-presets"></div>
+    <ul id="groups-list" class="gd-list"></ul>
+    <form id="group-new" class="gd-new">
+      <input type="text" id="group-new-name" maxlength="60" placeholder="Nombre del nuevo grupo" aria-label="Nombre del nuevo grupo">
+      <input type="color" id="group-new-color" value="#16a34a" aria-label="Color del grupo">
+      <button type="submit" class="btn-primary">Crear grupo</button>
+    </form>
+    <p id="groups-error" class="gd-error" role="alert"></p>
+  </dialog>
+
+  <script src="{{ url_for('static', path='js/geo-visibility.js') }}?v=1"></script>
+  <script src="{{ url_for('static', path='js/geofences.js') }}?v=3"></script>
+</body>
+</html>

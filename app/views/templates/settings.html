@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configuración - GPS Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='css/settings.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/appbar.css') }}?v=1">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/theme.css') }}?v=2">
+</head>
+<body class="page-settings">
+  {% set active = 'settings' %}{% include '_appbar.html' %}
+
+
+  <header class="page-head">
+    <h1>Configuración</h1>
+    <p>Acceso de administrador y mantenimiento de los datos.</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Acceso de administrador</h2>
+      <p>Introduce tu clave administrativa. Se enviará mediante la cabecera X-Admin-Key y no se guardará en el navegador.</p>
+      <div class="inline">
+        <input id="admin-key" type="password" autocomplete="off" placeholder="X-Admin-Key">
+        <button id="connect-btn" type="button">Conectar</button>
+      </div>
+      <p id="connection-status" class="status" role="status">No conectado.</p>
+    </section>
+
+    <section class="card">
+      <h2>Mantenimiento de posiciones GPS</h2>
+      <p>La limpieza elimina posiciones antiguas, pero conserva la última posición registrada de cada vehículo.</p>
+      <form id="config-form">
+        <label class="check"><input id="enabled" type="checkbox"> Activar limpieza automática</label>
+        <div class="grid">
+          <label>Días de conservación
+            <input id="retention-days" type="number" min="1" max="3650" value="30" required>
+          </label>
+          <label>Ejecutar cada (días)
+            <input id="interval-days" type="number" min="1" max="365" value="7" required>
+          </label>
+          <label>Hora
+            <input id="run-hour" type="number" min="0" max="23" value="2" required>
+          </label>
+          <label>Minuto
+            <input id="run-minute" type="number" min="0" max="59" value="0" required>
+          </label>
+        </div>
+        <p class="muted">Zona horaria: America/Lima (UTC-5).</p>
+        <div class="actions">
+          <button type="submit">Guardar configuración</button>
+          <button id="preview-btn" type="button" class="secondary">Previsualizar limpieza</button>
+          <button id="run-btn" type="button" class="danger">Ejecutar limpieza ahora</button>
+        </div>
+      </form>
+      <p id="result" class="status" role="status"></p>
+      <p id="next-run" class="muted"></p>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Historial de mantenimiento</h2>
+        <button id="refresh-runs" type="button" class="secondary">Actualizar</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Inicio (UTC)</th><th>Tipo</th><th>Estado</th><th>Eliminados</th><th>Detalle</th></tr></thead>
+          <tbody id="runs-body"><tr><td colspan="5">Conecta como administrador para consultar.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="{{ url_for('static', path='js/settings.js') }}"></script>
+</body>
+</html>

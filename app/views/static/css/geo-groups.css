@@ -1,0 +1,56 @@
+/* GPS Tracker · grupos de geocercas (página /geocercas). Se carga después de geofences.css */
+.geo-toolbar-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.btn-groups { padding: 0 14px; border: 1px solid var(--border); border-radius: 10px; background: #fff; color: #334155; font-weight: 700; font-size: 13px; cursor: pointer; }
+.btn-groups:hover { background: #f8fafc; }
+
+/* Lista agrupada */
+.geo-group + .geo-group { margin-top: 6px; }
+.geo-group-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px 4px 6px; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1; background: #fff; }
+.geo-group-toggle { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 2px 0; border: 0; background: none; color: #0f172a; font: inherit; font-size: 12px; cursor: pointer; text-align: left; }
+.geo-group-toggle strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.geo-group-toggle .chev { color: #64748b; font-size: 11px; transition: transform .15s; }
+.geo-group-toggle[aria-expanded="false"] .chev { transform: rotate(-90deg); }
+.geo-group-count { padding: 0 7px; border-radius: 999px; background: #f1f5f9; color: #64748b; font-size: 10px; font-weight: 700; }
+.geo-empty-sm { padding: 10px 8px; }
+
+/* Botón de ojo (mostrar / ocultar en el mapa) */
+.eye-btn { display: grid; place-items: center; width: 28px; height: 28px; flex-shrink: 0; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: #475569; cursor: pointer; }
+.eye-btn:hover { background: #f8fafc; }
+.eye-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.eye-btn.is-off { color: #94a3b8; background: #f8fafc; }
+.eye-btn.is-partial { border-style: dashed; }
+.geo-card.is-hidden .geo-card-main { opacity: .5; }
+.geo-card.is-hidden .geo-color-dot { opacity: .4; }
+
+/* Selector de grupo en el editor */
+.field select { width: 100%; height: 38px; padding: 0 10px; border: 1px solid var(--border); border-radius: 8px; background: #fff; font: inherit; }
+.group-hint { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+/* Diálogo de gestión de grupos */
+.groups-dialog { width: min(560px, calc(100% - 24px)); max-height: calc(100dvh - 48px); padding: 20px; border: 1px solid var(--border); border-radius: 14px; background: #fff; color: #0f172a; box-shadow: 0 20px 50px rgba(15, 23, 42, .3); }
+.groups-dialog::backdrop { background: rgba(15, 23, 42, .5); }
+.gd-head { display: flex; align-items: center; justify-content: space-between; }
+.gd-head h2 { margin: 0; font-size: 18px; }
+.gd-help { margin: 6px 0 12px; color: #64748b; font-size: 13px; }
+.gd-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.gd-presets[hidden] { display: none; }
+.preset-chip { padding: 5px 11px; border: 1px dashed #94a3b8; border-radius: 999px; background: #fff; color: #334155; font-size: 12px; font-weight: 600; cursor: pointer; }
+.preset-chip:hover { background: #f8fafc; }
+.gd-list { margin: 0 0 12px; padding: 0; list-style: none; max-height: 260px; overflow: auto; }
+.gd-row { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto auto auto; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid #eef2f7; }
+.gd-row input[type=color] { width: 38px; height: 34px; padding: 2px; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+.gd-row input[type=text], .gd-new input[type=text] { height: 34px; padding: 0 10px; border: 1px solid var(--border); border-radius: 8px; font: inherit; min-width: 0; }
+.gd-count { color: #64748b; font-size: 11px; white-space: nowrap; }
+.gd-row .icon-action:disabled { opacity: .4; cursor: default; }
+.gd-new { display: grid; grid-template-columns: minmax(0, 1fr) 38px auto; gap: 8px; align-items: center; padding-top: 4px; }
+.gd-new input[type=color] { width: 38px; height: 34px; padding: 2px; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+.gd-new .btn-primary { height: 34px; padding: 0 14px; border: 0; border-radius: 8px; cursor: pointer; }
+.gd-error { min-height: 20px; margin: 8px 0 0; color: #b42318; font-size: 13px; }
+@media (max-width: 520px) { .gd-row { grid-template-columns: 38px minmax(0, 1fr) auto; } .gd-row .gd-count { display: none; } }
+
+/* Tarjeta de zona: nombre a todo el ancho y botones en una fila debajo (con el ojo ya no caben al lado) */
+.geo-card { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: start; }
+.geo-card .geo-color-dot { grid-row: 1 / span 2; margin-top: 4px; }
+.geo-card .geo-card-main { min-width: 0; }
+.geo-card .geo-card-name { white-space: normal; }
+.geo-card .geo-card-actions { grid-column: 2; display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 6px; margin-top: 8px; }
